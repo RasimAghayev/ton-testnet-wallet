@@ -106,7 +106,11 @@ docker-image:
   services:
     - docker:28-dind
   before_script: *docker-before-script
-  needs: [test, build]
+  needs:
+    - job: test
+      optional: true
+    - job: build
+      optional: true
   script:
     - docker build --target runner -t ton-testnet-wallet:ci -f docker/Dockerfile .
     - echo "Image built successfully"
@@ -120,7 +124,9 @@ publish:
   services:
     - docker:28-dind
   before_script: *docker-before-script
-  needs: [docker-image]
+  needs:
+    - job: docker-image
+      optional: true
   script:
     - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" $CI_REGISTRY
     - docker build --target runner -t $CI_REGISTRY_IMAGE:$CI_COMMIT_TAG -f docker/Dockerfile .
