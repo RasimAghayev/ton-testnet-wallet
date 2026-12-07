@@ -58,7 +58,7 @@ secret-scan:
     - docker:28-dind
   before_script: *docker-before-script
   script:
-    - docker run --rm -v $(pwd):/src zricethezav/gitleaks:latest detect --source="/src" --verbose
+    - docker run --rm -v ${PWD}:/src zricethezav/gitleaks:latest detect --source="/src" --verbose
   allow_failure: true
   rules:
     - if: $CI_PIPELINE_SOURCE == "push" || $CI_PIPELINE_SOURCE == "merge_request_event"
