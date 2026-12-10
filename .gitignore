@@ -36,3 +36,12 @@ docker-compose.override.yml
 
 # Husky
 .husky/_
+# Repo standards: secrets and IDE artifacts (CLAUDE.md)
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+.idea/
+
