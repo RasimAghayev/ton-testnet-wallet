@@ -53,9 +53,9 @@ lint:
 
 secret-scan:
   stage: quality
-  image: docker:28-cli
+  image: docker:29-cli
   services:
-    - docker:28-dind
+    - docker:29-dind
   before_script: *docker-before-script
   script:
     - docker run --rm -v ${PWD}:/src zricethezav/gitleaks:latest detect --source="/src" --verbose
@@ -65,9 +65,9 @@ secret-scan:
 
 test:
   stage: test
-  image: docker:28-cli
+  image: docker:29-cli
   services:
-    - docker:28-dind
+    - docker:29-dind
   before_script: *docker-before-script
   needs: [install]
   script:
@@ -78,9 +78,9 @@ test:
 
 build:
   stage: build
-  image: docker:28-cli
+  image: docker:29-cli
   services:
-    - docker:28-dind
+    - docker:29-dind
   before_script: *docker-before-script
   needs: [install]
   script:
@@ -102,9 +102,9 @@ audit:
 
 docker-image:
   stage: image
-  image: docker:28-cli
+  image: docker:29-cli
   services:
-    - docker:28-dind
+    - docker:29-dind
   before_script: *docker-before-script
   needs:
     - job: test
@@ -120,9 +120,9 @@ docker-image:
 
 publish:
   stage: publish
-  image: docker:28-cli
+  image: docker:29-cli
   services:
-    - docker:28-dind
+    - docker:29-dind
   before_script: *docker-before-script
   needs:
     - job: docker-image
