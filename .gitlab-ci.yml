@@ -19,7 +19,7 @@ variables:
 
 install:
   stage: install
-  image: node:26.13.1-bookworm-slim
+  image: node:26.15.0-bookworm-slim
   script:
     - npm ci --frozen-lockfile
   artifacts:
@@ -31,7 +31,7 @@ install:
 
 format:
   stage: quality
-  image: node:26.13.1-bookworm-slim
+  image: node:26.15.0-bookworm-slim
   needs: [install]
   script:
     - npm ci --frozen-lockfile
@@ -42,7 +42,7 @@ format:
 
 lint:
   stage: quality
-  image: node:26.13.1-bookworm-slim
+  image: node:26.15.0-bookworm-slim
   needs: [install]
   script:
     - npm ci --frozen-lockfile
@@ -91,7 +91,7 @@ build:
 
 audit:
   stage: audit
-  image: node:26.13.1-bookworm-slim
+  image: node:26.15.0-bookworm-slim
   needs: [install]
   script:
     - npm ci --frozen-lockfile
