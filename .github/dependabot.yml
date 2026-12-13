@@ -1,4 +1,4 @@
-version: 2
+﻿version: 2
 updates:
   # ── npm (JS/TS) ──────────────────────────────────────────────────────────────
   - package-ecosystem: 'npm'
@@ -8,6 +8,7 @@ updates:
       day: 'monday'
       time: '06:00'
       timezone: 'UTC'
+    target-branch: "preview"
     open-pull-requests-limit: 10
     labels:
       - 'dependencies'
@@ -26,6 +27,7 @@ updates:
       day: 'monday'
       time: '06:00'
       timezone: 'UTC'
+    target-branch: "preview"
     open-pull-requests-limit: 5
     labels:
       - 'dependencies'
@@ -41,9 +43,11 @@ updates:
       day: 'monday'
       time: '06:00'
       timezone: 'UTC'
+    target-branch: "preview"
     open-pull-requests-limit: 5
     labels:
       - 'dependencies'
       - 'github-actions'
     commit-message:
       prefix: 'ci(deps)'
+
