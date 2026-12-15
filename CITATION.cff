@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "ton-testnet-wallet"
+abstract: "Self-custodial TON Testnet wallet: React 19 + TypeScript + TailwindCSS + Zustand + Zod + @ton/ton SDK; Feature-Sliced Design, Vite, Vitest; runs entirely in browser (no backend)"
+type: software
+authors:
+  - family-names: "Aghayev"
+    given-names: "Rasim"
+repository-code: "https://github.com/RasimAghayev/ton-testnet-wallet"
+license: MIT
+version: "0.1.0"
+date-released: "2026-12-15"
+keywords: []
