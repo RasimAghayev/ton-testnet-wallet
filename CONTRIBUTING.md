@@ -14,10 +14,13 @@ before opening a pull request.
 
 ## Pull Request Workflow
 
-1. Create a branch named `phase-<n>/<topic>` (for example `phase-1/docs-api`).
+1. Open an issue, then create a branch from `test` named `<type>/<issue>-<slug>`
+   (for example `fix/42-balance-refresh`). Allowed types:
+   `feat fix chore docs test refactor perf ci build style security sync` (`sync/*` is used by the back-merge automation).
 2. Make your change. Keep commits scoped to a single concern.
 3. Commit with conventional commits (e.g. `docs: ...`, `feat: ...`, `fix: ...`).
-4. Rebase onto `main` before merging (rebase-merge; avoid merge commits).
+4. Open the pull request into `test` with `Closes #<issue>`. Changes are promoted
+   `test` → `preview` → `main` with merge commits; never push directly to these branches.
 5. Delete the feature branch after it is merged.
 
 ## Coding Standards
@@ -29,7 +32,7 @@ before opening a pull request.
 
 ## Testing
 
-- Run the test suite locally before submitting a PR.
+- Run `npm run lint`, `npx tsc --noEmit`, `npm run test:run` and `npm run build` locally before submitting a PR.
 - Add tests for new functionality.
 - Ensure all existing tests pass.
 
